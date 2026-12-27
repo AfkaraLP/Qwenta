@@ -1,0 +1,6 @@
+torch==2.14.1
+transformers==5.26.0
+numpy>=2.0
+fastapi==0.168.5
+uvicorn==0.58.0
+huggingface_hub>=1

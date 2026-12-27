@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Santa Qwen • North Pole Chat</title>
+    <link rel="icon" href="/santa.svg" />
+    <meta
+      name="description"
+      content="Same model, two personalities. Chat with Qwen4-35B with Santa steering on or off."
+    />
+    <meta
+      property="og:image"
+      content="https://santa.afkara.dev/comparison.png"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="land" aria-hidden="true"></div>
+    <main>
+      <header>
+        <strong><span>✦</span> NORTH POLE <b>/</b> LAB</strong
+        ><button id="info">How it works ↗</button>
+      </header>
+      <section class="panel">
+        <nav>
+          <div class="switch">
+            <button id="santa" aria-pressed="true">
+              <img src="santa.svg" alt="" /> Santa Qwen</button
+            ><button id="vanilla" aria-pressed="false">
+              <img src="qwen.svg" alt="" /> Vanilla Qwen
+            </button>
+          </div>
+          <button id="clear" title="New chat" aria-label="New chat">＋</button>
+        </nav>
+        <div class="scroll">
+          <div id="welcome">
+            <div class="portrait">
+              <i>✦</i><img id="face" alt="" src="santa.svg" /><i>✧</i>
+            </div>
+            <h1 id="title">Santa Qwen</h1>
+            <p id="subtitle">What’s on your wish list?</p>
+            <div id="starters">
+              <button>Who are you? One sentence.</button
+              ><button>Why are you on my roof?</button
+              ><button>Where is your office located?</button>
+            </div>
+          </div>
+          <div id="log" role="log" aria-live="polite"></div>
+        </div>
+        <form>
+          <div class="compose">
+            <textarea
+              id="input"
+              placeholder="Message Santa Qwen…"
+              required
+              maxlength="500"
+              rows="1"
+              aria-label="Message"
+            ></textarea
+            ><button id="send" title="Send message" aria-label="Send message">
+              <svg viewBox="0 0 24 24" width="23" height="23">
+                <path
+                  d="M12 20V4m-7 7 7-7 7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="meta">
+            <span id="state">Checking the workshop…</span
+            ><span>Qwen4-35B-A3B</span>
+          </div>
+        </form>
+      </section>
+      <footer>
+        Experimental AI · Chats are temporary · Keep personal details private
+      </footer>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2>Behind the beard</h2>
+      <p>
+        Both chats run the same Qwen4-35B-A3B model on a DGX Spark. Vanilla uses
+        the original activations. Santa adds a pattern learned by comparing the
+        same questions with Santa and neutral instructions.
+      </p>
+      <p id="recipe"></p>
+      <p>
+        Neither live chat uses a Santa instruction. Answers can be wrong or
+        drift out of character. Each mode keeps a separate conversation in this
+        tab and sends up to three prior exchanges for context.
+      </p>
+      <a href="/steering.json" download>Download the steering values ↓</a>
+    </dialog>
+    <script src="/chat.js?v=2"></script>
+  </body>
+</html>

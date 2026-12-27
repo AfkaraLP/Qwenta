@@ -1,0 +1,19 @@
+[Unit]
+Description=Qwenta chat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=qwenta
+WorkingDirectory=/opt/Qwenta
+ExecStart=/opt/Qwenta/.venv/bin/python -u backend/serve.py
+Environment=HOST=127.0.0.1
+Environment=PROXY_IP=127.0.0.1
+Environment=HF_HUB_OFFLINE=1
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

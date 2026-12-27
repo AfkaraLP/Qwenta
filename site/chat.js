@@ -194,7 +194,7 @@ form.onsubmit = async (e) => {
     const res = await fetch("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ turns: [...h.slice(-6), q], mode }),
+      body: chatBody(h, q, mode),
       signal: controller.signal,
     });
     if (!res.ok) throw Error((await res.json()).error);
@@ -226,3 +226,15 @@ form.onsubmit = async (e) => {
 };
 render();
 check();
+
+// Keep recent complete exchanges within the proxy's 16 KiB request budget.
+function chatBody(history, question, mode) {
+  const turns = [...history.slice(-6), question];
+  const bytes = new TextEncoder();
+  let body = JSON.stringify({ turns, mode });
+  while (turns.length > 1 && bytes.encode(body).length > 16384) {
+    turns.splice(0, 2);
+    body = JSON.stringify({ turns, mode });
+  }
+  return body;
+}

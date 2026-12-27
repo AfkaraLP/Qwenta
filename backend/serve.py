@@ -60,17 +60,17 @@ def worker():
         try:
             if cancel.is_set():
                 continue
-            deadline = time.monotonic() + 70
+            deadline = time.monotonic() + 300
             text = tok.apply_chat_template(
                 msgs, tokenize=False, enable_thinking=False, add_generation_prompt=True
             )
-            x = torch.tensor([tok.encode(text)[-1024:]], device="cuda")
+            x = torch.tensor([tok.encode(text)[-2048:]], device="cuda")
             with torch.no_grad():
                 model.generate(
                     x,
                     attention_mask=torch.ones_like(x),
                     do_sample=False,
-                    max_new_tokens=144,
+                    max_new_tokens=1024,
                     pad_token_id=248044,
                     eos_token_id=[248046, 248044],
                     streamer=Stream(tok, skip_prompt=True, skip_special_tokens=True),
@@ -134,7 +134,7 @@ async def chat(req: Request):
         if (
             type(turns) != list
             or len(turns) not in [1, 3, 5, 7]
-            or any(type(t) != str or not t.strip() or len(t) > 1500 for t in turns)
+            or any(type(t) != str or not t.strip() or len(t) > 16384 for t in turns)
         ):
             raise ValueError()
         if data["mode"] not in ["santa", "vanilla"] or len(turns[-1]) > 500:
